@@ -2,6 +2,8 @@
 
 **Claude answers with a small web page instead of a wall of chat text.**
 
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+
 A long chat reply is one grey block: you have to find the answer, the decisions and the words to send back by yourself. This skill makes Claude publish the reply as a page with a fixed order:
 
 1. **In short** - three to five lines. The first one is the answer.
@@ -69,6 +71,10 @@ Prefer pages only for longer replies? Change the first line to "Give every reply
 ## Change the look
 
 Edit `assets/template.html`. Colours and fonts are CSS variables at the top of the `<style>` block; each component has a one-line comment. Keep the status tags readable without colour: the words carry the state, the colour only repeats it.
+
+## Support
+
+If this saved you time, you can [buy me a coffee ☕](https://github.com/sponsors/MarcoDeliaBot).
 
 ## License
 
