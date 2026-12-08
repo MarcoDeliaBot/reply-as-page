@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!--
+  reply-as-page template.
+  Copy this file, keep the <style> and <script> as they are, replace the text,
+  delete the components you do not need. Write every visible word in the reader's language:
+  headings, tags, button labels (see the data-* attributes on <body>) and the lang attribute below.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAGE TITLE</title>
+<meta name="claude:search" content="Two to four plain sentences: what this page is, what the reader does in it, how it looks. Name no person or private detail that the page itself does not show.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* One column, read from the top: summary first, then what the reader must do, then the detail.
+   The state of each item is said by a coloured tag AND by its words, never by colour alone. */
+:root {
+  --paper: #f1f4f1;
+  --sheet: #ffffff;
+  --ink: #15201b;
+  --muted: #51605a;
+  --line: #d3dbd5;
+  --accent: #0d6b55;   --accent-bg: #dcefe8;
+  --urgent: #a3261c;   --urgent-bg: #fbe6e3;
+  --good: #1c6537;     --good-bg: #dff1e4;
+  --choice: #7b5200;   --choice-bg: #fbeed0;
+  --idle: #4e5863;     --idle-bg: #e6eaee;
+  --heads: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1513; --sheet: #171f1c; --ink: #e7eeea; --muted: #a2b0a9; --line: #2c3934;
+    --accent: #62d1b1; --accent-bg: #15332b;
+    --urgent: #ffa198; --urgent-bg: #3b1b18;
+    --good: #88d8a2;   --good-bg: #15311f;
+    --choice: #f1c56b; --choice-bg: #3a2c0f;
+    --idle: #b5bdc7;   --idle-bg: #242a30;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1513; --sheet: #171f1c; --ink: #e7eeea; --muted: #a2b0a9; --line: #2c3934;
+  --accent: #62d1b1; --accent-bg: #15332b;
+  --urgent: #ffa198; --urgent-bg: #3b1b18;
+  --good: #88d8a2;   --good-bg: #15311f;
+  --choice: #f1c56b; --choice-bg: #3a2c0f;
+  --idle: #b5bdc7;   --idle-bg: #242a30;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.62 var(--body); }
+main { max-width: 46rem; margin: 0 auto; padding: 28px 18px 72px; display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--heads); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; font-weight: 800; }
+h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+strong { font-weight: 700; }
+code { font: inherit; font-weight: 700; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 1rem; margin-top: 8px; }
+.eyebrow { font: 600 0.82rem/1 var(--heads); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.intro { color: var(--muted); margin-top: 10px; max-width: 40rem; }
+.note { color: var(--muted); font-size: 0.97rem; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > header { display: flex; flex-direction: column; }
+
+/* index: jump links, only when the page has more than three sections */
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.index a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.index a:hover { border-color: var(--accent); }
+
+/* summary box */
+.summary { background: var(--accent-bg); border-left: 6px solid var(--accent); padding: 20px 20px 22px; }
+.summary h2 { font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.summary ul { display: flex; flex-direction: column; gap: 10px; }
+.summary li { padding-left: 22px; position: relative; }
+.summary li::before { content: ''; position: absolute; left: 2px; top: 0.72em; width: 8px; height: 8px; background: var(--accent); }
+
+/* status tags: keep the words short (12 characters or fewer) */
+.tag { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 4px; font: 600 0.8rem/1.2 var(--heads); letter-spacing: 0.03em; white-space: nowrap; }
+.tag.urgent { background: var(--urgent-bg); color: var(--urgent); }
+.tag.good   { background: var(--good-bg);   color: var(--good); }
+.tag.choice { background: var(--choice-bg); color: var(--choice); }
+.tag.idle   { background: var(--idle-bg);   color: var(--idle); }
+
+/* copy-ready phrase: one line the reader sends back as it is */
+.phrase { display: flex; align-items: stretch; gap: 0; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); overflow: hidden; }
+.phrase span { flex: 1 1 auto; min-width: 0; padding: 10px 12px; font-weight: 700; overflow-wrap: anywhere; }
+.phrase button, .block button { flex: none; min-width: 84px; min-height: 44px; border: 0; background: var(--sheet); color: var(--accent); font: 700 0.95rem/1 var(--body); cursor: pointer; }
+.phrase button { border-left: 1.5px solid var(--line); }
+.phrase button:hover, .block button:hover { background: var(--accent-bg); }
+
+/* cards: one per thing the reader must do or decide */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.card, .option { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card .head, .option .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.option .since { color: var(--muted); font-size: 0.92rem; white-space: nowrap; margin-left: auto; }
+
+/* option: a proposal explained with the same five fields every time */
+.option dl { margin: 0; display: grid; grid-template-columns: 6.6rem 1fr; gap: 6px 12px; }
+.option dt { font: 600 0.82rem/1.9 var(--heads); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.option dd { margin: 0; }
+@media (max-width: 520px) {
+  .option dl { grid-template-columns: 1fr; gap: 0; }
+  .option dt { margin-top: 8px; line-height: 1.5; }
+}
+
+/* steps: a numbered plan */
+.steps { counter-reset: step; display: flex; flex-direction: column; gap: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; }
+.steps li::before { content: counter(step); grid-row: 1 / span 2; font: 800 1.7rem/1.1 var(--heads); color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps .who { color: var(--muted); font-size: 0.95rem; }
+
+/* timeline: dated milestones; add class "done" to the ones already finished */
+.timeline { display: flex; flex-direction: column; gap: 0; border-left: 3px solid var(--line); margin-left: 7px; }
+.timeline > li { position: relative; padding: 0 0 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline > li::before { content: ''; position: absolute; left: -10px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: var(--paper); border: 3px solid var(--accent); }
+.timeline > li.done::before { background: var(--accent); }
+.timeline .when { font: 800 1.08rem/1.25 var(--heads); font-variant-numeric: tabular-nums; }
+.timeline .why { color: var(--muted); font-size: 0.97rem; }
+.timeline ul { display: flex; flex-direction: column; gap: 6px; }
+.timeline ul li { padding-left: 18px; position: relative; }
+.timeline ul li::before { content: ''; position: absolute; left: 2px; top: 0.74em; width: 7px; height: 2px; background: var(--muted); }
+
+/* items: many short entries, each with a tag */
+.items { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.items li { padding: 13px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 7.6rem 1fr; gap: 4px 12px; align-items: start; }
+.items li:first-child { border-top: 0; }
+.items .tag { margin-top: 3px; justify-self: start; }
+
+/* block: a longer text to copy whole (a prompt, a rule, a message) */
+.block { border: 1.5px solid var(--line); border-radius: 6px; background: var(--sheet); overflow: hidden; display: flex; flex-direction: column; }
+.block pre { margin: 0; padding: 14px 16px; font: 400 0.95rem/1.55 var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.block button { border-top: 1.5px solid var(--line); width: 100%; }
+
+footer { color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 420px) {
+  body { font-size: 17px; }
+  main { padding: 22px 16px 60px; gap: 38px; }
+  .items li { grid-template-columns: 1fr; }
+  .phrase button { min-width: 72px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<!-- The two labels the Copy buttons show after a click: translate them too. -->
+<body data-copied="Copied" data-selected="Selected">
+<main>
+
+<!-- 1. HEADER: what this is, when, what it is about. The index only when there are more than three sections. -->
+<header>
+  <h1>What this page answers</h1>
+  <p class="meta">Tuesday 8 December 2026. About: the one thing this reply covers.</p>
+  <nav class="index" aria-label="Index">
+    <a href="#from-you">What I need from you</a>
+    <a href="#detail">Detail</a>
+    <a href="#open">Still open</a>
+  </nav>
+</header>
+
+<!-- 2. SUMMARY: three to five lines. Each starts with a bold lead and can be read alone. The first line is the answer. -->
+<section class="summary" aria-labelledby="t-summary">
+  <h2 id="t-summary">In short</h2>
+  <ul>
+    <li><strong>The answer.</strong> One short sentence that answers the question.</li>
+    <li><strong>Done.</strong> What was done and checked.</li>
+    <li><strong>Waiting for you.</strong> How many things, and by when.</li>
+  </ul>
+</section>
+
+<!-- 3. WHAT I NEED FROM YOU: one card per decision or action. Leave the section out when nothing is needed. -->
+<section id="from-you" aria-labelledby="t-from-you">
+  <header>
+    <h2 id="t-from-you">What I need from you</h2>
+    <p class="intro">Two things. For each one, copy the phrase and send it back.</p>
+  </header>
+  <div class="cards">
+    <div class="card">
+      <div class="head"><span class="tag urgent">By Fri 11/12</span><h3>The decision, in a few words</h3></div>
+      <p>What it is and why it matters now. Two sentences at most.</p>
+      <p class="note">What happens if you do nothing.</p>
+      <div class="phrase"><span>YES do the thing</span><button type="button" data-copy="YES do the thing">Copy</button></div>
+    </div>
+    <div class="card">
+      <div class="head"><span class="tag good">When you like</span><h3>A smaller choice</h3></div>
+      <p>One sentence.</p>
+      <div class="phrase"><span>YES do the smaller thing</span><button type="button" data-copy="YES do the smaller thing">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DETAIL: every proposal with the same five fields, so the reader always knows where to look. -->
+<section id="detail" aria-labelledby="t-detail">
+  <header>
+    <h2 id="t-detail">Detail</h2>
+  </header>
+  <article class="option">
+    <div class="head"><span class="tag choice">You decide</span><h3>Name of the proposal</h3><span class="since">proposed 5/12</span></div>
+    <dl>
+      <dt>What it is</dt><dd>What changes, in plain words.</dd>
+      <dt>Advice</dt><dd><strong>Yes, before Saturday.</strong></dd>
+      <dt>Why</dt><dd>The measured fact behind the advice.</dd>
+      <dt>Cost</dt><dd>Money, time, and what stops while it is done. Say when a figure is an estimate.</dd>
+      <dt>Alternative</dt><dd>The other reasonable way, and what it costs.</dd>
+    </dl>
+    <div class="phrase"><span>YES do the proposal</span><button type="button" data-copy="YES do the proposal">Copy</button></div>
+  </article>
+
+  <!-- A numbered plan. -->
+  <ol class="steps">
+    <li><strong>First step</strong><span class="who">Today. You: one phrase. Me: 20 minutes.</span></li>
+    <li><strong>Second step</strong><span class="who">This week. Me: 1 hour.</span></li>
+  </ol>
+
+  <!-- Dated milestones. -->
+  <ol class="timeline">
+    <li class="done">
+      <p class="when">Tue 8/12 · today <span class="tag good">Done</span></p>
+      <ul>
+        <li>What was finished, with a <a href="https://example.com">real link</a>.</li>
+      </ul>
+    </li>
+    <li>
+      <p class="when">By Fri 11/12</p>
+      <ul>
+        <li>What comes next.</li>
+      </ul>
+      <p class="why">Why in this order.</p>
+    </li>
+  </ol>
+
+  <!-- A longer text to copy whole. -->
+  <div class="block">
+<pre id="block-1">A prompt, a rule or a message to copy as it is.
+It can take several lines.</pre>
+    <button type="button" data-copy-from="block-1">Copy the whole text</button>
+  </div>
+</section>
+
+<!-- Many short entries, each with its state. -->
+<section id="open" aria-labelledby="t-open">
+  <header>
+    <h2 id="t-open">Still open</h2>
+  </header>
+  <ul class="items">
+    <li><span class="tag urgent">Expires</span><span><strong>The item.</strong> One sentence.</span></li>
+    <li><span class="tag choice">Your turn</span><span><strong>The item.</strong> One sentence.</span></li>
+    <li><span class="tag good">Closed</span><span><strong>The item.</strong> One sentence.</span></li>
+    <li><span class="tag idle">Minor</span><span><strong>The item.</strong> One sentence.</span></li>
+  </ul>
+</section>
+
+<!-- 5. FOOTER: where the facts come from and what was not checked. -->
+<footer>
+  <p>Sources: what was read or measured, and when. Not verified: what was not checked.</p>
+</footer>
+
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-copy], button[data-copy-from]');
+  if (!b) return;
+  var from = b.hasAttribute('data-copy-from') ? document.getElementById(b.getAttribute('data-copy-from')) : b.parentNode.querySelector('span');
+  var text = b.hasAttribute('data-copy-from') ? from.textContent : b.getAttribute('data-copy');
+  var label = b.textContent;
+  function done(ok) {
+    b.textContent = ok ? (document.body.getAttribute('data-copied') || 'Copied') : (document.body.getAttribute('data-selected') || 'Selected');
+    setTimeout(function () { b.textContent = label; }, 1800);
+  }
+  function select() {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(from);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (err) {}
+    done(false);
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, select);
+    else select();
+  } catch (err) { select(); }
+});
+</script>
+</body>
+</html>
