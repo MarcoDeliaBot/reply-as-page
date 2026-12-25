@@ -4,7 +4,7 @@
 
 **Claude가 채팅창의 긴 글 대신 작은 웹 페이지로 답합니다.**
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 채팅의 긴 답변은 회색 덩어리 하나입니다. 답, 결정할 것, 다시 보낼 말을 직접 찾아야 합니다. 이 skill은 Claude가 답변을 페이지로 게시하게 하고, 항상 같은 순서로 보여 줍니다.
 
@@ -76,7 +76,7 @@ git clone https://github.com/MarcoDeliaBot/reply-as-page ~/reply-as-page && cp -
 
 ## 후원
 
-시간을 아꼈다면 [커피 한 잔 사 주세요 ☕](https://github.com/sponsors/MarcoDeliaBot).
+시간을 아꼈다면 [커피 한 잔 사 주세요 ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## 라이선스
 
