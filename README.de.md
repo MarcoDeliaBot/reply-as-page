@@ -4,7 +4,7 @@
 
 **Claude antwortet mit einer kleinen Webseite statt mit einer Textwand im Chat.**
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 Eine lange Chat-Antwort ist ein einziger grauer Block: Die Antwort, die Entscheidungen und die Worte zum Zurückschicken musst du selbst suchen. Mit diesem Skill veröffentlicht Claude die Antwort als Seite, immer in derselben Reihenfolge:
 
@@ -76,7 +76,7 @@ Bearbeite `assets/template.html`. Farben und Schriften sind CSS-Variablen oben i
 
 ## Unterstützung
 
-Wenn dir das Zeit gespart hat, kannst du mir [einen Kaffee ausgeben ☕](https://github.com/sponsors/MarcoDeliaBot).
+Wenn dir das Zeit gespart hat, kannst du mir [einen Kaffee ausgeben ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## Lizenz
 
