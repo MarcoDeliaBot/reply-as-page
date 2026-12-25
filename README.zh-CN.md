@@ -4,7 +4,7 @@
 
 **Claude 用一个小网页来回答，而不是在聊天里堆一大段文字。**
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 聊天里的长回答是一整块灰色文字：答案、需要你做的决定、要回复的话，都得你自己去找。这个 skill 让 Claude 把回答发布成一个页面，顺序始终相同：
 
@@ -76,7 +76,7 @@ git clone https://github.com/MarcoDeliaBot/reply-as-page ~/reply-as-page && cp -
 
 ## 支持
 
-如果它帮你节省了时间，可以[请我喝杯咖啡 ☕](https://github.com/sponsors/MarcoDeliaBot)。
+如果它帮你节省了时间，可以[请我喝杯咖啡 ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)。
 
 ## 许可证
 
