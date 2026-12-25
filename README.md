@@ -4,7 +4,7 @@
 
 **Claude answers with a small web page instead of a wall of chat text.**
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 A long chat reply is one grey block: you have to find the answer, the decisions and the words to send back by yourself. This skill makes Claude publish the reply as a page with a fixed order:
 
@@ -76,7 +76,7 @@ Edit `assets/template.html`. Colours and fonts are CSS variables at the top of t
 
 ## Support
 
-If this saved you time, you can [buy me a coffee ☕](https://github.com/sponsors/MarcoDeliaBot).
+If this saved you time, you can [buy me a coffee ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## License
 
