@@ -4,7 +4,7 @@
 
 **Claude がチャットの長文ではなく、小さなウェブページで答えます。**
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 チャットの長い回答は灰色のかたまりです。答え、決めること、返信する言葉を自分で探さなければなりません。この skill を使うと、Claude は回答をページとして公開し、いつも同じ順番で並べます。
 
@@ -76,7 +76,7 @@ git clone https://github.com/MarcoDeliaBot/reply-as-page ~/reply-as-page && cp -
 
 ## 応援
 
-時間の節約になったら、[コーヒーをおごってください ☕](https://github.com/sponsors/MarcoDeliaBot)。
+時間の節約になったら、[コーヒーをおごってください ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)。
 
 ## ライセンス
 
